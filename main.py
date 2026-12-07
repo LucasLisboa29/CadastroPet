@@ -50,6 +50,59 @@ def listarPet():
     if pets == []:
         print("Nenhum pet cadastrado.")
 
+def editarPet():
+    if pets == []:
+        print("Nenhum pet cadastrado.")
+        return
+    listarPet()
+    while True:
+        try:
+            op = int(input("Qual o número do pet que você deseja editar? "))
+            if op < 0:
+                print("Digite apenas números de pet existêntes\n")
+                continue
+            elif op == 0:
+                print("Digite apenas números de pet existêntes\n")
+                continue
+            op -= 1
+            if (len(pets) - 1) >= op:
+                petEscolhido = pets[op]
+                break
+            else:
+                print("Digite apenas números de pet existentes")
+        except ValueError:
+            print("Digite apenas números de pet existêntes")
+            continue
+
+    print(f"Vamos modificar o - {petEscolhido.nome}"\
+        "\nSe não quiser modificar o campo deixe-o vazio e aperte Enter")
+    nomeNovo = input("Qual nome você quer colocar?"\
+                                "\n")
+    if nomeNovo != "":
+        petEscolhido.nome = nomeNovo
+
+    especieNova = input("Qual a espécie nova?"\
+                                "\n")
+    if especieNova != "":
+        petEscolhido.especie = especieNova
+
+    while True:
+        idadeNova = input("Qual a idade nova?")
+        if idadeNova == "":
+            break
+        try:
+            idadeNova = int(idadeNova)
+            if idadeNova > 0:
+                petEscolhido.idade = idadeNova
+                break
+            else:
+                print("Valor inválido!!")
+                continue
+        except ValueError:
+            print("Preencha com números")
+            continue
+    print(f"Pet editado - {petEscolhido.nome} - {petEscolhido.especie} - {petEscolhido.idade}")
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
@@ -62,7 +115,9 @@ while True:
         cadastrarPet()
     elif numero == 2:
         listarPet()
-    elif numero in [3,4]:
+    elif numero == 3:
+        editarPet()
+    elif numero in [4]:
         print("Em breve!!")
     elif numero == 5:
         print("saindo...")
