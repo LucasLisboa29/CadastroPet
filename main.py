@@ -16,6 +16,7 @@ def menu():
     "\n5- Sair")
 
 def cadastrarPet():
+
     print("Olá! Vamos cadastrar um pet!" \
     "\nPrimeiro.")
     nomePet = input("Qual o nome do pet? ")
@@ -41,6 +42,14 @@ def cadastrarPet():
     pets.append(novoPet)
     print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
 
+def listarPet():
+    x=1
+    for pet in pets:
+        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos.")
+        x = x+1
+    if pets == []:
+        print("Nenhum pet cadastrado.")
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
@@ -51,7 +60,9 @@ while True:
         continue
     if numero == 1:
         cadastrarPet()
-    elif numero in [2,3,4]:
+    elif numero == 2:
+        listarPet()
+    elif numero in [3,4]:
         print("Em breve!!")
     elif numero == 5:
         print("saindo...")

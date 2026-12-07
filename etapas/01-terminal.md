@@ -16,7 +16,7 @@ Os dados ficam só na memória: quando o programa fecha, eles somem. (Isso é no
 - [x] 1.2 Criar a classe `Pet` (nome, espécie, idade)
 - [x] 1.3 Criar um menu que repete até o usuário escolher "Sair"
 - [x] 1.4 **C**reate: cadastrar um pet
-- [ ] 1.5 **R**ead: listar os pets
+- [x] 1.5 **R**ead: listar os pets
 - [ ] 1.6 **U**pdate: editar um pet
 - [ ] 1.7 **D**elete: remover um pet
 - [ ] 1.8 Criar a classe `Tutor` e ligar cada pet a um tutor
