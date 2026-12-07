@@ -1,27 +1,26 @@
-# Próxima tarefa: 1.6 Update: editar um pet
+# Próxima tarefa: 1.7 Delete: remover um pet
 
 # Para estar pronta, precisa:
 
 # Tudo continuar no main.py.
-# Criar uma função só para editar (do mesmo jeito que você fez com cadastrarPet e listarPet).
+# Criar uma função só para remover (do mesmo jeito que você fez com cadastrarPet, listarPet e editarPet).
 
-# A opção 3 do menu:
+# A opção 4 do menu:
 # 1. Mostrar a lista de pets numerada (pode reaproveitar a função listarPet).
-# 2. Perguntar o número do pet que a pessoa quer editar.
-# 3. Perguntar o novo nome, a nova espécie e a nova idade.
-# 4. Se a pessoa deixar um campo em branco (só apertar Enter), esse campo continua com o valor antigo.
-# 5. No fim, mostrar uma mensagem de que o pet foi editado.
+# 2. Perguntar o número do pet que a pessoa quer remover.
+# 3. Perguntar se a pessoa tem certeza (s/n), mostrando o nome do pet.
+# 4. Se responder "s", remover o pet da lista e mostrar uma mensagem de que o pet foi removido.
+# 5. Se responder "n", não remover nada e mostrar uma mensagem de que a remoção foi cancelada.
 
 # Se a lista estiver vazia, mostrar "Nenhum pet cadastrado." e voltar para o menu, sem perguntar nada.
 
-# A idade nova segue a mesma regra do cadastro: só número maior que 0.
-
-# As opções 1 e 2 continuam funcionando. A opção 4 continua com "Em breve!!".
+# As opções 1, 2 e 3 continuam funcionando. Tirar o "Em breve!!" do menu.
 
 # Vou testar assim, e nada pode travar o programa:
 
-# escolher 3 logo ao abrir, sem nenhum pet (precisa aparecer a mensagem)
-# cadastrar 2 pets, escolher 3, editar o pet 2 trocando tudo, e depois escolher 2 (o pet 2 precisa aparecer com os dados novos, e o pet 1 igual a antes)
-# editar um pet deixando o nome e a espécie em branco e trocando só a idade (o nome e a espécie precisam continuar os antigos)
+# escolher 4 logo ao abrir, sem nenhum pet (precisa aparecer a mensagem)
+# cadastrar 3 pets, escolher 4, remover o pet 2 e depois escolher 2 (só os pets 1 e 3 aparecem, numerados como 1 e 2)
+# escolher 4, responder "n" na confirmação e depois escolher 2 (nenhum pet sumiu)
 # no número do pet, digitar letras, 0 e um número maior do que a quantidade de pets (não pode travar, precisa avisar que é inválido)
-# na idade nova, digitar letras e 0 (não pode travar, precisa pedir de novo)
+# na confirmação, digitar algo que não seja "s" nem "n" (não pode travar, precisa perguntar de novo)
+# remover todos os pets e escolher 2 (precisa aparecer "Nenhum pet cadastrado.")
