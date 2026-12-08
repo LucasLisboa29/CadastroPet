@@ -103,6 +103,49 @@ def editarPet():
             continue
     print(f"Pet editado - {petEscolhido.nome} - {petEscolhido.especie} - {petEscolhido.idade}")
 
+def removerPet():
+    if pets == []:
+        print("Nenhum pet cadastrado.")
+        return
+    listarPet()
+    while True:
+        try:
+            op = int(input("Qual o número do pet que você deseja remover? "))
+            if op < 0:
+                print("Digite apenas números de pet existentes\n")
+                continue
+            elif op == 0:
+                print("Digite apenas números de pet existentes\n")
+                continue
+            op -= 1
+            if (len(pets) - 1) >= op:
+                petEscolhido = pets[op]
+                break
+            else:
+                print("Digite apenas números de pet existentes")
+        except ValueError:
+            print("Digite apenas números de pet existentes")
+            continue
+    print(f"{petEscolhido.nome} - Escolhido")
+    while True:
+        op = input("Você tem certeza?"
+        "\ns - Sim"
+        "\nn - Não"
+        "\n")
+        if op in ['s','n']:
+            break
+        else:
+            print("Digite apenas 's'ou 'n'.")
+            continue
+    if op == 's':
+        print(f"Removendo {petEscolhido.nome}")
+        pets.remove(petEscolhido)
+        print("Lista atualizada:")
+        listarPet()
+    if op == 'n':
+        print("Remoção cancelada!!")
+        return
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
@@ -117,8 +160,8 @@ while True:
         listarPet()
     elif numero == 3:
         editarPet()
-    elif numero in [4]:
-        print("Em breve!!")
+    elif numero == 4:
+        removerPet()
     elif numero == 5:
         print("saindo...")
         break
