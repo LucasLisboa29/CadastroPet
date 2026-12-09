@@ -1,37 +1,58 @@
+class Tutor:
+    def __init__(self, nome:str, telefone:str):
+        self.nome = nome
+        self.telefone = telefone
+
 class Pet:
-    def __init__(self, nome: str, especie: str, idade: int):
+    def __init__(self, nome: str, especie: str, idade: int, tutor:Tutor):
         self.nome = nome
         self.especie = especie
         self.idade = idade
-
+        self.tutor = tutor
+            
+tutores = []
 pets = []
 
 def teste():
-    # Cadastrando pets teste
-    pet1 = Pet("Tobias", "Cachorro", 8)
-    pet2 = Pet("Mia", "Gato", 3)
-    pet3 = Pet("Pipoca", "Hamster", 1)
-    pet4 = Pet("Thor", "Cachorro", 5)
-    pet5 = Pet("Kiwi", "Calopsita", 2)
 
+    # Cadastrando tutores teste
+    tutor1 = Tutor("Lucas", "34 99946-7562")
+    tutor2 = Tutor("Mariana", "34 99812-3045")
+    tutor3 = Tutor("Rafael", "34 99177-8820")
+
+    # Cadastrando pets teste
+    pet1 = Pet("Tobias", "Cachorro", 8, tutor1)
+    pet2 = Pet("Mia", "Gato", 3, tutor1)
+    pet3 = Pet("Pipoca", "Hamster", 1, tutor2)
+    pet4 = Pet("Thor", "Cachorro", 5, tutor3)
+    pet5 = Pet("Kiwi", "Calopsita", 2, tutor1)
+
+    tutores.append(tutor1)
+    tutores.append(tutor2)
+    tutores.append(tutor3)
     pets.append(pet1)
     pets.append(pet2)
     pets.append(pet3)
     pets.append(pet4)
     pets.append(pet5)
-teste()
+    
+# teste()
 
 def menu():
-    print("----- Menu -----" \
-    "\nEscolha uma opção:" \
-    "\n1- Cadastrar pet" \
-    "\n2- Listar pet" \
-    "\n3- Editar pet" \
-    "\n4- Remover pet" \
-    "\n5- Sair")
+    print("----- Menu -----"
+          "\nEscolha uma opção:"
+          "\n1- Cadastrar tutor"
+          "\n2- Listar tutores"
+          "\n3- Cadastrar pet"
+          "\n4- Listar pet"
+          "\n5- Editar pet"
+          "\n6- Remover pet"
+          "\n7- Sair")
 
 def cadastrarPet():
-
+    if tutores == []:
+        print("Cadastre um tutor primeiro.")
+        return
     print("Olá! Vamos cadastrar um pet!" \
     "\nPrimeiro.")
     nomePet = input("Qual o nome do pet? ")
@@ -53,14 +74,27 @@ def cadastrarPet():
         except ValueError:
             print("Apenas números!!")
             continue
-    novoPet = Pet(nomePet, especiePet, idadePet)
+    listarTutores()
+    while True:
+        try:
+            vetor = int(input("Qual o tutor do pet? "))
+            if vetor <= 0 or (vetor) > len(tutores):
+                print("Digite um valor válido")
+                continue
+            vetor-=1
+            tutorEscolhido = tutores[vetor]
+            break
+        except ValueError:
+            print("Digite um valor válido")
+            continue
+    novoPet = Pet(nomePet, especiePet, idadePet, tutorEscolhido)
     pets.append(novoPet)
     print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
 
 def listarPet():
     x=1
     for pet in pets:
-        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos.")
+        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos - Tutor: {pet.tutor.nome}")
         x = x+1
     if pets == []:
         print("Nenhum pet cadastrado.")
@@ -118,7 +152,7 @@ def editarPet():
             continue
     print(f"Pet editado - {petEscolhido.nome} - {petEscolhido.especie} - {petEscolhido.idade}")
 
-def removerPer():
+def removerPet():
     if pets == []:
         print("Nenhum pet cadastrado.")
         return
@@ -161,6 +195,22 @@ def removerPer():
         print("Remoção cancelada!!")
         return
 
+def cadastrarTutor():
+    nomeTutor = input("Qual o nome do tutor?: ")
+    telefoneTutor = input("Qual o telefone do tutor?: ")
+    novoTutor = Tutor(nomeTutor,telefoneTutor)
+    tutores.append(novoTutor)
+    print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
+
+def listarTutores():
+    if tutores == []:
+        print("Nenhum tutor cadastrado.")
+        return
+    x = 1 
+    for tutor in tutores:
+        print(f"{x}. {tutor.nome} - {tutor.telefone}")
+        x+=1
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
@@ -170,15 +220,21 @@ while True:
         print("Opção inválida")
         continue
     if numero == 1:
-        cadastrarPet()
+        cadastrarTutor()
     elif numero == 2:
-        listarPet()
+        listarTutores()
     elif numero == 3:
-        editarPet()
+        cadastrarPet()
     elif numero == 4:
-        removerPer()
+        listarPet()
     elif numero == 5:
+        editarPet()
+    elif numero == 6:
+        removerPet()
+    elif numero == 7:
         print("saindo...")
         break
     else:
-        print("Opção inválida") 
+        print("Opção inválida")
+
+

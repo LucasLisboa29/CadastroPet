@@ -19,7 +19,7 @@ Os dados ficam só na memória: quando o programa fecha, eles somem. (Isso é no
 - [x] 1.5 **R**ead: listar os pets
 - [x] 1.6 **U**pdate: editar um pet
 - [x] 1.7 **D**elete: remover um pet
-- [ ] 1.8 Criar a classe `Tutor` e ligar cada pet a um tutor
+- [x] 1.8 Criar a classe `Tutor` e ligar cada pet a um tutor
 
 ## 🏁 Como saber que terminou
 Você consegue abrir o programa e fazer as 4 operações sem que ele trave,

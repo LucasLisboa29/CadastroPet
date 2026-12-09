@@ -1,24 +1,34 @@
+class Tutor:
+    def __init__(self, nome:str, telefone:str):
+        self.nome = nome
+        self.telefone = telefone
+
 class Pet:
-    def __init__(self, nome: str, especie: str, idade: int):
+    def __init__(self, nome: str, especie: str, idade: int, tutor:Tutor):
         self.nome = nome
         self.especie = especie
         self.idade = idade
-
+        self.tutor = tutor
+            
+tutores = []
 pets = []
 
 def menu():
-    print("----- Menu -----" \
-    "\nEscolha uma opção:" \
-    "\n1- Cadastrar pet" \
-    "\n2- Listar pet" \
-    "\n3- Editar pet" \
-    "\n4- Remover pet" \
-    "\n5- Sair")
+    print("----- Menu -----"
+          "\nEscolha uma opção:"
+          "\n1- Cadastrar tutor"
+          "\n2- Listar tutores"
+          "\n3- Cadastrar pet"
+          "\n4- Listar pet"
+          "\n5- Editar pet"
+          "\n6- Remover pet"
+          "\n7- Sair")
 
 def cadastrarPet():
-
-    print("Olá! Vamos cadastrar um pet!" \
-    "\nPrimeiro.")
+    if tutores == []:
+        print("Cadastre um tutor primeiro.")
+        return
+    print("Olá! Vamos cadastrar um pet!")
     nomePet = input("Qual o nome do pet? ")
     if nomePet == "":
         return
@@ -38,14 +48,27 @@ def cadastrarPet():
         except ValueError:
             print("Apenas números!!")
             continue
-    novoPet = Pet(nomePet, especiePet, idadePet)
+    listarTutores()
+    while True:
+        try:
+            vetor = int(input("Qual o tutor do pet? "))
+            if vetor <= 0 or (vetor) > len(tutores):
+                print("Digite um valor válido")
+                continue
+            vetor-=1
+            tutorEscolhido = tutores[vetor]
+            break
+        except ValueError:
+            print("Digite um valor válido")
+            continue
+    novoPet = Pet(nomePet, especiePet, idadePet, tutorEscolhido)
     pets.append(novoPet)
     print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
 
 def listarPet():
     x=1
     for pet in pets:
-        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos.")
+        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos - Tutor: {pet.tutor.nome}")
         x = x+1
     if pets == []:
         print("Nenhum pet cadastrado.")
@@ -146,6 +169,24 @@ def removerPet():
         print("Remoção cancelada!!")
         return
 
+def cadastrarTutor():
+    nomeTutor = input("Qual o nome do tutor?: ")
+    if nomeTutor == "":
+        return
+    telefoneTutor = input("Qual o telefone do tutor?: ")
+    novoTutor = Tutor(nomeTutor,telefoneTutor)
+    tutores.append(novoTutor)
+    print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
+
+def listarTutores():
+    if tutores == []:
+        print("Nenhum tutor cadastrado.")
+        return
+    x = 1 
+    for tutor in tutores:
+        print(f"{x}. {tutor.nome} - {tutor.telefone}")
+        x+=1
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
@@ -155,15 +196,21 @@ while True:
         print("Opção inválida")
         continue
     if numero == 1:
-        cadastrarPet()
+        cadastrarTutor()
     elif numero == 2:
-        listarPet()
+        listarTutores()
     elif numero == 3:
-        editarPet()
+        cadastrarPet()
     elif numero == 4:
-        removerPet()
+        listarPet()
     elif numero == 5:
+        editarPet()
+    elif numero == 6:
+        removerPet()
+    elif numero == 7:
         print("saindo...")
         break
     else:
-        print("Opção inválida") 
+        print("Opção inválida")
+
+
