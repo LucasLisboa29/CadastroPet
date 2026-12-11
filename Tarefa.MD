@@ -1,34 +1,30 @@
-# Próxima tarefa: 1.8 Criar a classe Tutor e ligar cada pet a um tutor
+# Próxima tarefa: 2.1 Criar o banco e as tabelas tutores e pets
 
 # Para estar pronta, precisa:
 
-# Tudo continuar no main.py.
-# Criar a classe Tutor com nome e telefone (com type hints, igual à classe Pet).
-# Criar uma lista tutores = [], separada da lista pets.
-# Cada Pet passa a ter um atributo tutor, que guarda o OBJETO Tutor (não só o nome dele).
+# Criar um arquivo novo, banco.py, só para as coisas do banco (o main.py fica como está por enquanto).
+# Usar o módulo sqlite3 (já vem com o Python, é só dar import).
+# Conectar a um arquivo de banco chamado pets.db (se ele não existir, o sqlite3 cria sozinho).
+# Criar uma função criarTabelas() que cria as duas tabelas, usando CREATE TABLE IF NOT EXISTS.
 
-# Novo menu:
-# 1- Cadastrar tutor
-# 2- Listar tutores
-# 3- Cadastrar pet
-# 4- Listar pet
-# 5- Editar pet
-# 6- Remover pet
-# 7- Sair
+# Tabela tutores:
+# id (número inteiro, chave primária, gerado automaticamente)
+# nome (texto, obrigatório)
+# telefone (texto)
 
-# Cadastrar tutor: perguntar nome e telefone e guardar na lista tutores.
-# Listar tutores: mostrar numerado (1. Nome - Telefone). Se vazia, mostrar "Nenhum tutor cadastrado."
-# Cadastrar pet: depois de nome, espécie e idade, mostrar a lista de tutores numerada e perguntar o número do tutor.
-# Se não houver nenhum tutor, mostrar "Cadastre um tutor primeiro." e voltar para o menu, sem perguntar nada.
-# Listar pet: mostrar também o nome do tutor (1. Rex - Cão - 3 anos - Tutor: Ana).
+# Tabela pets:
+# id (número inteiro, chave primária, gerado automaticamente)
+# nome (texto, obrigatório)
+# especie (texto, obrigatório)
+# idade (número inteiro, obrigatório)
+# tutor_id (número inteiro, obrigatório, chave estrangeira que aponta para o id da tabela tutores)
 
-# Editar e remover continuam funcionando.
+# Não esquecer o commit() depois de criar as tabelas, e fechar a conexão no final.
+# Criar um arquivo .gitignore com a linha pets.db (o banco não vai para o GitHub).
 
-# Vou testar assim, e nada pode travar o programa:
+# Vou testar assim:
 
-# escolher "Cadastrar pet" logo ao abrir, sem nenhum tutor (precisa aparecer a mensagem)
-# escolher "Listar tutores" logo ao abrir (precisa aparecer "Nenhum tutor cadastrado.")
-# cadastrar 2 tutores, cadastrar 1 pet para cada um e listar os pets (cada um com o tutor certo)
-# no número do tutor, digitar letras, 0 e um número maior do que a quantidade de tutores (não pode travar, precisa avisar que é inválido)
-# editar um pet e listar de novo (o tutor continua aparecendo)
-# remover um pet e listar os tutores (o tutor continua cadastrado)
+# rodar python3 banco.py duas vezes seguidas (não pode dar erro na segunda vez)
+# ver se o arquivo pets.db apareceu na pasta
+# no Terminal, rodar: sqlite3 pets.db ".schema"  (precisa mostrar as duas tabelas, com a chave estrangeira)
+# rodar git status e ver que o pets.db NÃO aparece na lista
