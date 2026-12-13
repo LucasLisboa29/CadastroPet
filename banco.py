@@ -1,0 +1,32 @@
+import sqlite3
+
+def criarTabelas ():
+    #Abre o arquivo do banco 
+    conexao = sqlite3.connect("pets.db")
+    #É o objeto que executa os comandos SQL. Funciona quase que uma caneta fora da IDE
+    cursor = conexao.cursor()
+
+    #Criando as tabelas
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS tutores(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            telefone TEXT 
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            especie TEXT NOT NULL,
+            idade INTEGER NOT NULL,
+            tutor_id INTEGER NOT NULL,
+            FOREIGN KEY (tutor_id) REFERENCES tutores(id))
+    """)
+
+    conexao.commit()
+    conexao.close()
+
+criarTabelas()
+    
