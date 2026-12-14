@@ -66,7 +66,6 @@ def contarPets ():
     conexao.close()
     return total
 
-
 criarTabelas()
     
 def deletarPets():
@@ -87,5 +86,50 @@ def deletarTutor():
     conexao.commit()
     conexao.close()
 
+def inserirDados():
+    conexao = sqlite3.connect("pets.db")
+    conexao.execute("PRAGMA foreign_keys = ON")  # liga a checagem da FOREIGN KEY
+    cursor = conexao.cursor()
+
+    # 1º os tutores (os pets dependem deles)
+    tutores = [
+        ("Ana Souza", "(34) 99876-1234"),
+        ("Carlos Mendes", "(34) 99123-5678"),
+        ("Juliana Rocha", "(34) 98765-4321"),
+    ]
+    cursor.executemany(
+        "INSERT INTO tutores (nome, telefone) VALUES (?, ?)",
+        tutores
+    )
+
+    # 2º os pets, apontando para o id do tutor
+    pets = [
+        ("Thor", "Cachorro", 4, 1),   # da Ana
+        ("Mel", "Gato", 2, 1),        # da Ana
+        ("Bob", "Cachorro", 7, 2),    # do Carlos
+        ("Luna", "Gato", 1, 3),       # da Juliana
+        ("Pipoca", "Coelho", 3, 3),   # da Juliana
+    ]
+    cursor.executemany(
+        "INSERT INTO pets (nome, especie, idade, tutor_id) VALUES (?, ?, ?, ?)",
+        pets
+    )
+
+    conexao.commit()
+    conexao.close()
 # deletarTutor()
 # deletarPets()
+# inserirDados()
+
+def buscarPets():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute("""
+        SELECT pets.id, pets.nome, pets.especie, pets.idade, tutores.nome FROM pets
+        JOIN tutores ON pets.tutor_id = tutores.id
+    """)
+    listaPets = cursor.fetchall()
+    conexao.close()
+    return listaPets
+
+

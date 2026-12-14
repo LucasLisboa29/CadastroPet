@@ -1,4 +1,4 @@
-from banco import inserirTutor, buscarTutores, inserirPet, contarPets
+from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -72,12 +72,12 @@ def cadastrarPet():
     print(f"Pet {nomePet} cadastrado!! Total de pets: {contarPets()}" )
 
 def listarPet():
-    x=1
-    for pet in pets:
-        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos - Tutor: {pet.tutor.nome}")
-        x = x+1
-    if pets == []:
+    listaPet = buscarPets()
+    if listaPet == []:
         print("Nenhum pet cadastrado.")
+        return 
+    for p in listaPet:
+        print(f"{p[0]}. {p[1]} - {p[2]} - {p[3]} anos - Tutor: {p[4]}")
 
 def editarPet():
     if pets == []:
