@@ -37,5 +37,14 @@ def inserirTutor(nome, telefone):
     conexao.commit()
     conexao.close()
 
+def buscarTutores():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "SELECT * FROM tutores")
+    listaTutores = cursor.fetchall()
+    conexao.close()
+    return listaTutores
+
 criarTabelas()
     

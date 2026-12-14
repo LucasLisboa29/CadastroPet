@@ -1,4 +1,4 @@
-from banco import inserirTutor
+from banco import inserirTutor, buscarTutores
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -182,13 +182,12 @@ def cadastrarTutor():
     print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
 
 def listarTutores():
-    if tutores == []:
+    listaTutores = buscarTutores()
+    if listaTutores == []:
         print("Nenhum tutor cadastrado.")
         return
-    x = 1 
-    for tutor in tutores:
-        print(f"{x}. {tutor.nome} - {tutor.telefone}")
-        x+=1
+    for id, nome, telefone in listaTutores:
+        print(f"{id}. {nome} - {telefone}")
 
 while True:
     menu()

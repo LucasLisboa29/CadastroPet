@@ -1,23 +1,25 @@
-# Próxima tarefa: 2.3 Read: listar tutores do banco (SELECT)
+# Próxima tarefa: 2.4 Create: cadastrar pet no banco, ligado a um tutor
 
 # Para estar pronta, precisa:
 
-# No banco.py, criar uma função buscarTutores() que lê todos os tutores da tabela tutores.
-# A função abre a conexão, faz o SELECT, pega os resultados e fecha a conexão.
-# Para pegar os resultados, usar cursor.fetchall(): ele devolve uma lista de tuplas,
-#   uma tupla por linha da tabela, no formato (id, nome, telefone).
-# A função retorna (return) essa lista.
-# Não precisa de commit() aqui: SELECT só lê, não muda nada no banco.
+# No banco.py, criar uma função inserirPet(nome, especie, idade, tutor_id) que grava um pet na tabela pets.
+# Mesmo esquema da inserirTutor(): abre a conexão, faz o INSERT com ? (consulta parametrizada),
+#   dá commit() e fecha a conexão.
+# O tutor_id é o id do tutor no banco: é ele que liga o pet ao tutor (chave estrangeira).
 
 # No main.py:
-# importar buscarTutores() junto com o inserirTutor().
-# a função listarTutores() passa a mostrar os tutores que vêm do banco, e não mais da lista tutores.
-# cada linha mostra o id do banco, o nome e o telefone. Ex.: 1. Ana - 1111
-# se o banco não tiver nenhum tutor, continuar mostrando "Nenhum tutor cadastrado."
+# importar inserirPet() junto com as outras funções do banco.
+# a cadastrarPet() passa a checar se existe tutor no banco (com buscarTutores()), e não mais na lista tutores.
+#   se não tiver nenhum, continuar mostrando "Cadastre um tutor primeiro."
+# na hora de escolher o tutor, mostrar os tutores do banco (listarTutores()) e o usuário digita o id do tutor.
+# só aceitar um id que exista no banco. Se digitar um id que não existe, ou letras, pedir de novo.
+# chamar inserirPet() com o nome, a espécie, a idade e o id do tutor escolhido.
+# não precisa mais criar o objeto Pet nem dar append na lista pets (a listagem de pets vai para o banco na 2.5).
 
 # Vou testar assim:
 
-# rodar python3 main.py e escolher a opção 2 (Listar tutores)
-#   (precisa aparecer os tutores que já estão no pets.db, mesmo sem cadastrar nada nessa execução)
-# cadastrar mais 1 tutor e listar de novo: ele tem que aparecer
-# fechar, abrir o programa de novo e listar: os tutores continuam lá
+# rodar python3 main.py e cadastrar um pet (opção 3), escolhendo um tutor pelo id
+# tentar escolher um id de tutor que não existe: o programa tem que pedir de novo
+# conferir que o pet foi gravado no banco, ligado ao tutor certo:
+#   no Terminal, rodar: sqlite3 pets.db "SELECT * FROM pets;"
+#   (a última coluna é o tutor_id, e tem que ser o id do tutor que você escolheu)

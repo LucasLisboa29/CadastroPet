@@ -211,6 +211,8 @@ def listarTutores():
         print(f"{x}. {tutor.nome} - {tutor.telefone}")
         x+=1
 
+    
+
 while True:
     menu()
     x = input("Escolha uma opção: ")
