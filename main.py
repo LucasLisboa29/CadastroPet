@@ -1,3 +1,5 @@
+from banco import inserirTutor
+
 class Tutor:
     def __init__(self, nome:str, telefone:str):
         self.nome = nome
@@ -176,6 +178,7 @@ def cadastrarTutor():
     telefoneTutor = input("Qual o telefone do tutor?: ")
     novoTutor = Tutor(nomeTutor,telefoneTutor)
     tutores.append(novoTutor)
+    inserirTutor(nomeTutor, telefoneTutor)
     print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
 
 def listarTutores():

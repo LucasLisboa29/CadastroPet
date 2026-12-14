@@ -15,7 +15,7 @@ Os dados saem das listas em memória e vão para um banco **SQLite**, usando **S
 
 ## ✅ Tarefas (uma de cada vez)
 - [x] 2.1 Criar o banco e as tabelas `tutores` e `pets`
-- [ ] 2.2 **C**reate: cadastrar tutor no banco (`INSERT`)
+- [x] 2.2 **C**reate: cadastrar tutor no banco (`INSERT`)
 - [ ] 2.3 **R**ead: listar tutores do banco (`SELECT`)
 - [ ] 2.4 **C**reate: cadastrar pet no banco, ligado a um tutor
 - [ ] 2.5 **R**ead: listar pets com o nome do tutor (`SELECT` com `JOIN`)

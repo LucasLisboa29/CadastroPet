@@ -28,5 +28,14 @@ def criarTabelas ():
     conexao.commit()
     conexao.close()
 
+def inserirTutor(nome, telefone):
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "INSERT INTO tutores (nome, telefone) VALUES (?, ?)",
+        (nome, telefone))
+    conexao.commit()
+    conexao.close()
+
 criarTabelas()
     

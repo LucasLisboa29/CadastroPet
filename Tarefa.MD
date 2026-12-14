@@ -1,30 +1,23 @@
-# Próxima tarefa: 2.1 Criar o banco e as tabelas tutores e pets
+# Próxima tarefa: 2.3 Read: listar tutores do banco (SELECT)
 
 # Para estar pronta, precisa:
 
-# Criar um arquivo novo, banco.py, só para as coisas do banco (o main.py fica como está por enquanto).
-# Usar o módulo sqlite3 (já vem com o Python, é só dar import).
-# Conectar a um arquivo de banco chamado pets.db (se ele não existir, o sqlite3 cria sozinho).
-# Criar uma função criarTabelas() que cria as duas tabelas, usando CREATE TABLE IF NOT EXISTS.
+# No banco.py, criar uma função buscarTutores() que lê todos os tutores da tabela tutores.
+# A função abre a conexão, faz o SELECT, pega os resultados e fecha a conexão.
+# Para pegar os resultados, usar cursor.fetchall(): ele devolve uma lista de tuplas,
+#   uma tupla por linha da tabela, no formato (id, nome, telefone).
+# A função retorna (return) essa lista.
+# Não precisa de commit() aqui: SELECT só lê, não muda nada no banco.
 
-# Tabela tutores:
-# id (número inteiro, chave primária, gerado automaticamente)
-# nome (texto, obrigatório)
-# telefone (texto)
-
-# Tabela pets:
-# id (número inteiro, chave primária, gerado automaticamente)
-# nome (texto, obrigatório)
-# especie (texto, obrigatório)
-# idade (número inteiro, obrigatório)
-# tutor_id (número inteiro, obrigatório, chave estrangeira que aponta para o id da tabela tutores)
-
-# Não esquecer o commit() depois de criar as tabelas, e fechar a conexão no final.
-# Criar um arquivo .gitignore com a linha pets.db (o banco não vai para o GitHub).
+# No main.py:
+# importar buscarTutores() junto com o inserirTutor().
+# a função listarTutores() passa a mostrar os tutores que vêm do banco, e não mais da lista tutores.
+# cada linha mostra o id do banco, o nome e o telefone. Ex.: 1. Ana - 1111
+# se o banco não tiver nenhum tutor, continuar mostrando "Nenhum tutor cadastrado."
 
 # Vou testar assim:
 
-# rodar python3 banco.py duas vezes seguidas (não pode dar erro na segunda vez)
-# ver se o arquivo pets.db apareceu na pasta
-# no Terminal, rodar: sqlite3 pets.db ".schema"  (precisa mostrar as duas tabelas, com a chave estrangeira)
-# rodar git status e ver que o pets.db NÃO aparece na lista
+# rodar python3 main.py e escolher a opção 2 (Listar tutores)
+#   (precisa aparecer os tutores que já estão no pets.db, mesmo sem cadastrar nada nessa execução)
+# cadastrar mais 1 tutor e listar de novo: ele tem que aparecer
+# fechar, abrir o programa de novo e listar: os tutores continuam lá
