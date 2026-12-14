@@ -1,4 +1,4 @@
-from banco import inserirTutor, buscarTutores
+from banco import inserirTutor, buscarTutores, inserirPet, contarPets
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -12,7 +12,6 @@ class Pet:
         self.idade = idade
         self.tutor = tutor
             
-tutores = []
 pets = []
 
 def menu():
@@ -27,10 +26,12 @@ def menu():
           "\n7- Sair")
 
 def cadastrarPet():
+    tutores = buscarTutores()
     if tutores == []:
         print("Cadastre um tutor primeiro.")
         return
-    print("Olá! Vamos cadastrar um pet!")
+    print("Olá! Vamos cadastrar um pet!" \
+    "\nPrimeiro.")
     nomePet = input("Qual o nome do pet? ")
     if nomePet == "":
         return
@@ -50,22 +51,25 @@ def cadastrarPet():
         except ValueError:
             print("Apenas números!!")
             continue
+    # Pegar os IDs que estão cadastrados no banco, [0] -> indíce dos IDs do banco, [1] -> nome, [2] -> telefone
+    ids_validos = [t[0]for t in tutores]
+
+    print ("Tutores cadastrados:")
     listarTutores()
     while True:
-        try:
-            vetor = int(input("Qual o tutor do pet? "))
-            if vetor <= 0 or (vetor) > len(tutores):
-                print("Digite um valor válido")
-                continue
-            vetor-=1
-            tutorEscolhido = tutores[vetor]
-            break
+        try: 
+            tutorId = int(input("Qual o id do tutor do pet?"))
         except ValueError:
-            print("Digite um valor válido")
-            continue
-    novoPet = Pet(nomePet, especiePet, idadePet, tutorEscolhido)
-    pets.append(novoPet)
-    print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
+            print("Digite apenas números")
+            continue 
+
+        if tutorId in ids_validos:
+            break
+        else:
+            print("Não existe tutor com esse id.")
+
+    inserirPet(nomePet, especiePet, idadePet, tutorId)
+    print(f"Pet {nomePet} cadastrado!! Total de pets: {contarPets()}" )
 
 def listarPet():
     x=1
@@ -177,7 +181,6 @@ def cadastrarTutor():
         return
     telefoneTutor = input("Qual o telefone do tutor?: ")
     novoTutor = Tutor(nomeTutor,telefoneTutor)
-    tutores.append(novoTutor)
     inserirTutor(nomeTutor, telefoneTutor)
     print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
 

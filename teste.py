@@ -1,3 +1,5 @@
+from banco import inserirPet, inserirTutor, buscarTutores, contarPets
+
 class Tutor:
     def __init__(self, nome:str, telefone:str):
         self.nome = nome
@@ -10,31 +12,30 @@ class Pet:
         self.idade = idade
         self.tutor = tutor
             
-tutores = []
 pets = []
 
-def teste():
+# def teste():
 
-    # Cadastrando tutores teste
-    tutor1 = Tutor("Lucas", "34 99946-7562")
-    tutor2 = Tutor("Mariana", "34 99812-3045")
-    tutor3 = Tutor("Rafael", "34 99177-8820")
+#     # Cadastrando tutores teste
+#     tutor1 = Tutor("Lucas", "34 99946-7562")
+#     tutor2 = Tutor("Mariana", "34 99812-3045")
+#     tutor3 = Tutor("Rafael", "34 99177-8820")
 
-    # Cadastrando pets teste
-    pet1 = Pet("Tobias", "Cachorro", 8, tutor1)
-    pet2 = Pet("Mia", "Gato", 3, tutor1)
-    pet3 = Pet("Pipoca", "Hamster", 1, tutor2)
-    pet4 = Pet("Thor", "Cachorro", 5, tutor3)
-    pet5 = Pet("Kiwi", "Calopsita", 2, tutor1)
+#     # Cadastrando pets teste
+#     pet1 = Pet("Tobias", "Cachorro", 8, tutor1)
+#     pet2 = Pet("Mia", "Gato", 3, tutor1)
+#     pet3 = Pet("Pipoca", "Hamster", 1, tutor2)
+#     pet4 = Pet("Thor", "Cachorro", 5, tutor3)
+#     pet5 = Pet("Kiwi", "Calopsita", 2, tutor1)
 
-    tutores.append(tutor1)
-    tutores.append(tutor2)
-    tutores.append(tutor3)
-    pets.append(pet1)
-    pets.append(pet2)
-    pets.append(pet3)
-    pets.append(pet4)
-    pets.append(pet5)
+#     tutores.append(tutor1)
+#     tutores.append(tutor2)
+#     tutores.append(tutor3)
+#     pets.append(pet1)
+#     pets.append(pet2)
+#     pets.append(pet3)
+#     pets.append(pet4)
+#     pets.append(pet5)
     
 # teste()
 
@@ -50,6 +51,7 @@ def menu():
           "\n7- Sair")
 
 def cadastrarPet():
+    tutores = buscarTutores()
     if tutores == []:
         print("Cadastre um tutor primeiro.")
         return
@@ -74,22 +76,37 @@ def cadastrarPet():
         except ValueError:
             print("Apenas números!!")
             continue
-    listarTutores()
+    # Pegar os IDs que estão cadastrados no banco, [0] -> indíce dos IDs do banco, [1] -> nome, [2] -> telefone
+    ids_validos = [t[0]for t in tutores]
+
+    print ("Tutores cadastrados:")
+    for t in tutores:
+        print(f"{t[0]}. {t[1]} - {t[2]}")
+
     while True:
-        try:
-            vetor = int(input("Qual o tutor do pet? "))
-            if vetor <= 0 or (vetor) > len(tutores):
-                print("Digite um valor válido")
-                continue
-            vetor-=1
-            tutorEscolhido = tutores[vetor]
-            break
+        try: 
+            tutorId = int(input("Qual o id do tutor do pet?"))
         except ValueError:
-            print("Digite um valor válido")
-            continue
-    novoPet = Pet(nomePet, especiePet, idadePet, tutorEscolhido)
-    pets.append(novoPet)
-    print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
+            print("Digite apenas números")
+            continue 
+
+        if tutorId in ids_validos:
+            break
+        else:
+            print("Não existe tutor com esse id.")
+
+    inserirPet(nomePet, especiePet, idadePet, tutorId)
+    print(f"Pet {nomePet} cadastrado!! Total de pets: {contarPets()}" )
+    # print(buscarTutores())
+    # while True:
+    #     try:
+    #         tutorId = int(input("Qual o id do tutor do pet?"))
+    #         break 
+    #     except ValueError:
+    #         print("Digite um valor válido")
+    #         continue
+    # inserirPet(nomePet, especiePet, idadePet, tutorId)
+    # print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
 
 def listarPet():
     x=1
@@ -240,3 +257,4 @@ while True:
         print("Opção inválida")
 
 
+buscarTutores()

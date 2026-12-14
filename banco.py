@@ -46,5 +46,46 @@ def buscarTutores():
     conexao.close()
     return listaTutores
 
+def inserirPet(nome, especie, idade, tutor_id):
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "INSERT INTO pets (nome, especie, idade, tutor_id) VALUES (?, ?, ?, ?)",
+        (nome, especie, idade, tutor_id)
+    )
+    conexao.commit()
+    conexao.close()
+
+def contarPets ():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "SELECT COUNT(*) FROM pets"
+    )
+    total = cursor.fetchone()[0]
+    conexao.close()
+    return total
+
+
 criarTabelas()
     
+def deletarPets():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "DELETE FROM pets"
+    )
+    conexao.commit()
+    conexao.close()
+
+def deletarTutor():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute(
+        "DELETE FROM tutores"
+    )
+    conexao.commit()
+    conexao.close()
+
+# deletarTutor()
+# deletarPets()
