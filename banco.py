@@ -132,4 +132,13 @@ def buscarPets():
     conexao.close()
     return listaPets
 
-
+def atualizarPet(id, nome, especie, idade):
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute("""
+        UPDATE pets
+        SET nome = ?, especie = ?, idade = ?
+        WHERE id = ?
+    """, (nome, especie, idade, id))
+    conexao.commit()
+    conexao.close()

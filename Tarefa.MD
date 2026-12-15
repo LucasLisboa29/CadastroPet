@@ -1,30 +1,31 @@
-# Próxima tarefa: 2.6 Update: editar pet no banco (UPDATE)
+# Próxima tarefa: 2.7 Delete: remover pet do banco (DELETE)
 
 # Para estar pronta, precisa:
 
-# No banco.py, criar uma função atualizarPet(id, nome, especie, idade).
-# Mesmo esquema da inserirPet(): abre a conexão, executa o SQL, dá commit e fecha a conexão.
-# O SQL é um UPDATE na tabela pets, mudando nome, especie e idade.
-# Usar ? para os valores (consulta parametrizada), nunca f-string dentro do SQL.
-# O UPDATE TEM que ter WHERE id = ?. Sem o WHERE, ele altera TODOS os pets do banco.
+# No banco.py, criar uma função removerPetBanco(id).
+# Mesmo esquema da atualizarPet(): abre a conexão, executa o SQL, dá commit e fecha a conexão.
+# O SQL é um DELETE na tabela pets.
+# Usar ? para o valor (consulta parametrizada), nunca f-string dentro do SQL.
+# O DELETE TEM que ter WHERE id = ?. Sem o WHERE, ele apaga TODOS os pets do banco.
+# Atenção: mesmo com um valor só, o segundo argumento do execute() tem que ser uma tupla.
 
 # No main.py:
-# importar atualizarPet() junto com as outras funções do banco.
-# a editarPet() passa a usar buscarPets(), e não mais a lista pets.
+# importar removerPetBanco() junto com as outras funções do banco.
+# a removerPet() passa a usar buscarPets(), e não mais a lista pets.
 # se não tiver nenhum pet no banco, mostrar "Nenhum pet cadastrado."
 # mostrar os pets com listarPet() e pedir o ID do pet (o número que aparece na lista).
 # só aceitar um id que existe no banco; se não existir, avisar e pedir de novo
-#   (igual você fez com o id do tutor na cadastrarPet()).
-# continua valendo: campo deixado vazio (só Enter) mantém o valor atual.
-# a idade continua sendo validada (só número, maior que 0).
-# no final, chamar atualizarPet() e mostrar "Pet editado - nome - espécie - idade".
-# não mexer ainda em removerPet() (ela vai para o banco na 2.7).
+#   (igual você fez na editarPet()).
+# continua valendo: mostrar o nome do pet escolhido e perguntar "Você tem certeza?" (s/n).
+# se for 's': chamar removerPetBanco(), mostrar "Removendo nome" e listar os pets de novo.
+# se for 'n': mostrar "Remoção cancelada!!" e não apagar nada.
+# não apagar ainda a lista pets = [] do topo (isso é a 2.8).
 
 # Vou testar assim:
 
-# rodar python3 main.py, escolher a opção 5 e editar o nome e a idade de um pet
-# escolher a opção 4 e conferir que só aquele pet mudou
-# fechar o programa, abrir de novo e escolher a opção 4: a edição continua lá
-# editar um pet deixando todos os campos vazios: nada muda
+# rodar python3 main.py, escolher a opção 6, remover um pet e responder 's'
+# a lista que aparece em seguida não tem mais esse pet
+# fechar o programa, abrir de novo e escolher a opção 4: o pet continua removido
+# remover outro pet respondendo 'n': nada é apagado
 # digitar um id que não existe ou uma letra: o programa avisa e pede de novo
-# com o banco sem pets, a opção 5 mostra "Nenhum pet cadastrado."
+# com o banco sem pets, a opção 6 mostra "Nenhum pet cadastrado."

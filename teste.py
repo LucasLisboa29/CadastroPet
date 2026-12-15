@@ -1,4 +1,4 @@
-from banco import inserirPet, inserirTutor, buscarTutores, contarPets
+from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets, atualizarPet
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -12,32 +12,6 @@ class Pet:
         self.idade = idade
         self.tutor = tutor
             
-pets = []
-
-# def teste():
-
-#     # Cadastrando tutores teste
-#     tutor1 = Tutor("Lucas", "34 99946-7562")
-#     tutor2 = Tutor("Mariana", "34 99812-3045")
-#     tutor3 = Tutor("Rafael", "34 99177-8820")
-
-#     # Cadastrando pets teste
-#     pet1 = Pet("Tobias", "Cachorro", 8, tutor1)
-#     pet2 = Pet("Mia", "Gato", 3, tutor1)
-#     pet3 = Pet("Pipoca", "Hamster", 1, tutor2)
-#     pet4 = Pet("Thor", "Cachorro", 5, tutor3)
-#     pet5 = Pet("Kiwi", "Calopsita", 2, tutor1)
-
-#     tutores.append(tutor1)
-#     tutores.append(tutor2)
-#     tutores.append(tutor3)
-#     pets.append(pet1)
-#     pets.append(pet2)
-#     pets.append(pet3)
-#     pets.append(pet4)
-#     pets.append(pet5)
-    
-# teste()
 
 def menu():
     print("----- Menu -----"
@@ -80,9 +54,7 @@ def cadastrarPet():
     ids_validos = [t[0]for t in tutores]
 
     print ("Tutores cadastrados:")
-    for t in tutores:
-        print(f"{t[0]}. {t[1]} - {t[2]}")
-
+    listarTutores()
     while True:
         try: 
             tutorId = int(input("Qual o id do tutor do pet?"))
@@ -97,78 +69,72 @@ def cadastrarPet():
 
     inserirPet(nomePet, especiePet, idadePet, tutorId)
     print(f"Pet {nomePet} cadastrado!! Total de pets: {contarPets()}" )
-    # print(buscarTutores())
-    # while True:
-    #     try:
-    #         tutorId = int(input("Qual o id do tutor do pet?"))
-    #         break 
-    #     except ValueError:
-    #         print("Digite um valor válido")
-    #         continue
-    # inserirPet(nomePet, especiePet, idadePet, tutorId)
-    # print(f"Pet {nomePet} cadastrado! Total: {len(pets)} pets.")
 
 def listarPet():
-    x=1
-    for pet in pets:
-        print(f"{x}. {pet.nome} - {pet.especie} - {pet.idade} anos - Tutor: {pet.tutor.nome}")
-        x = x+1
-    if pets == []:
+    listaPet = buscarPets()
+    if listaPet == []:
         print("Nenhum pet cadastrado.")
+        return 
+    for p in listaPet:
+        print(f"{p[0]}. {p[1]} - {p[2]} - {p[3]} anos - Tutor: {p[4]}")
 
 def editarPet():
+    pets = buscarPets()
     if pets == []:
         print("Nenhum pet cadastrado.")
-        return
+        return 
+
+    #Buscando os ids cadastrado nos pets
+    ids_validos = [p[0] for p in pets]
+
+    #Escolhendo um id válido 
     listarPet()
     while True:
         try:
-            op = int(input("Qual o número do pet que você deseja editar? "))
-            if op < 0:
-                print("Digite apenas números de pet existêntes\n")
-                continue
-            elif op == 0:
-                print("Digite apenas números de pet existêntes\n")
-                continue
-            op -= 1
-            if (len(pets) - 1) >= op:
-                petEscolhido = pets[op]
-                break
-            else:
-                print("Digite apenas números de pet existentes")
+            idEscolhido = int(input("Digite o id do pet que você deseja alterar: "))
         except ValueError:
-            print("Digite apenas números de pet existêntes")
+            print(("Digite apenas o número do id"))
+            continue
+        if idEscolhido in ids_validos:
+            break 
+        else:
+            print("Digite algum número válido")
             continue
 
-    print(f"Vamos modificar o - {petEscolhido.nome}"\
-        "\nSe não quiser modificar o campo deixe-o vazio e aperte Enter")
-    nomeNovo = input("Qual nome você quer colocar?"\
-                                "\n")
-    if nomeNovo != "":
-        petEscolhido.nome = nomeNovo
+    for p in pets:
+        if p[0] == idEscolhido:
+            petAtual = p
+            break 
 
-    especieNova = input("Qual a espécie nova?"\
-                                "\n")
-    if especieNova != "":
-        petEscolhido.especie = especieNova
+    nomeNovo = input("Qual o nome novo? ")
+    if nomeNovo == "":
+        nomeNovo = petAtual[1]
+
+    especieNova = input("Qual a especie nova? ")
+    if especieNova == "":
+        especieNova = petAtual[2]
 
     while True:
-        idadeNova = input("Qual a idade nova?")
-        if idadeNova == "":
-            break
         try:
-            idadeNova = int(idadeNova)
-            if idadeNova > 0:
-                petEscolhido.idade = idadeNova
+            idadeNova = input("Qual a idade nova? ")
+            if idadeNova == "":
+                idadeNova = petAtual[3]
                 break
             else:
-                print("Valor inválido!!")
-                continue
+                idadeNova = int(idadeNova)
         except ValueError:
-            print("Preencha com números")
+            print("Digite apenas números")
             continue
-    print(f"Pet editado - {petEscolhido.nome} - {petEscolhido.especie} - {petEscolhido.idade}")
+        if idadeNova >= 0:
+            break
+        else:
+            print("Digite apenas idades válidas")
+            continue
 
+    atualizarPet(petAtual[0], nomeNovo, especieNova, idadeNova)
+    print(f"Pet editado - {pets[idEscolhido-1][1]} - {pets[idEscolhido-1][2]} - {pets[idEscolhido-1][3]}.")
+
+            
 def removerPet():
     if pets == []:
         print("Nenhum pet cadastrado.")
@@ -214,21 +180,20 @@ def removerPet():
 
 def cadastrarTutor():
     nomeTutor = input("Qual o nome do tutor?: ")
+    if nomeTutor == "":
+        return
     telefoneTutor = input("Qual o telefone do tutor?: ")
     novoTutor = Tutor(nomeTutor,telefoneTutor)
-    tutores.append(novoTutor)
+    inserirTutor(nomeTutor, telefoneTutor)
     print(f"Gravado!! Novo tutor {novoTutor.nome}!!")
 
 def listarTutores():
-    if tutores == []:
+    listaTutores = buscarTutores()
+    if listaTutores == []:
         print("Nenhum tutor cadastrado.")
         return
-    x = 1 
-    for tutor in tutores:
-        print(f"{x}. {tutor.nome} - {tutor.telefone}")
-        x+=1
-
-    
+    for id, nome, telefone in listaTutores:
+        print(f"{id}. {nome} - {telefone}")
 
 while True:
     menu()
@@ -257,4 +222,3 @@ while True:
         print("Opção inválida")
 
 
-buscarTutores()
