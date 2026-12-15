@@ -1,4 +1,4 @@
-from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets
+from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets, atualizarPet
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -80,57 +80,61 @@ def listarPet():
         print(f"{p[0]}. {p[1]} - {p[2]} - {p[3]} anos - Tutor: {p[4]}")
 
 def editarPet():
+    pets = buscarPets()
     if pets == []:
         print("Nenhum pet cadastrado.")
-        return
+        return 
+
+    #Buscando os ids cadastrado nos pets
+    ids_validos = [p[0] for p in pets]
+
+    #Escolhendo um id válido 
     listarPet()
     while True:
         try:
-            op = int(input("Qual o número do pet que você deseja editar? "))
-            if op < 0:
-                print("Digite apenas números de pet existêntes\n")
-                continue
-            elif op == 0:
-                print("Digite apenas números de pet existêntes\n")
-                continue
-            op -= 1
-            if (len(pets) - 1) >= op:
-                petEscolhido = pets[op]
-                break
-            else:
-                print("Digite apenas números de pet existentes")
+            idEscolhido = int(input("Digite o id do pet que você deseja alterar: "))
         except ValueError:
-            print("Digite apenas números de pet existêntes")
+            print(("Digite apenas o número do id"))
+            continue
+        if idEscolhido in ids_validos:
+            break 
+        else:
+            print("Digite algum número válido")
             continue
 
-    print(f"Vamos modificar o - {petEscolhido.nome}"\
-        "\nSe não quiser modificar o campo deixe-o vazio e aperte Enter")
-    nomeNovo = input("Qual nome você quer colocar?"\
-                                "\n")
-    if nomeNovo != "":
-        petEscolhido.nome = nomeNovo
+    for p in pets:
+        if p[0] == idEscolhido:
+            petAtual = p
+            break 
 
-    especieNova = input("Qual a espécie nova?"\
-                                "\n")
-    if especieNova != "":
-        petEscolhido.especie = especieNova
+    nomeNovo = input("Qual o nome novo? ")
+    if nomeNovo == "":
+        nomeNovo = petAtual[1]
+
+    especieNova = input("Qual a especie nova? ")
+    if especieNova == "":
+        especieNova = petAtual[2]
 
     while True:
-        idadeNova = input("Qual a idade nova?")
-        if idadeNova == "":
-            break
         try:
-            idadeNova = int(idadeNova)
-            if idadeNova > 0:
-                petEscolhido.idade = idadeNova
+            idadeNova = input("Qual a idade nova? ")
+            if idadeNova == "":
+                idadeNova = petAtual[3]
                 break
             else:
-                print("Valor inválido!!")
-                continue
+                idadeNova = int(idadeNova)
         except ValueError:
-            print("Preencha com números")
+            print("Digite apenas números")
             continue
-    print(f"Pet editado - {petEscolhido.nome} - {petEscolhido.especie} - {petEscolhido.idade}")
+        if idadeNova > 0:
+            break
+        else:
+            print("Digite apenas idades válidas")
+            continue
+
+    atualizarPet(petAtual[0], nomeNovo, especieNova, idadeNova)
+
+    print(f"Pet editado - {nomeNovo} - {especieNova} - {idadeNova}.")
 
 def removerPet():
     if pets == []:
