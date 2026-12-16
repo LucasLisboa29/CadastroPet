@@ -17,7 +17,7 @@ O banco SQLite da etapa 2 continua sendo usado, com o mesmo SQL puro.
 ## ✅ Tarefas (uma de cada vez)
 - [x] 3.1 Criar o ambiente virtual, instalar `fastapi` e `uvicorn` e gerar o `requirements.txt`
 - [x] 3.2 Primeira rota: `GET /` respondendo um JSON, e abrir o `/docs` no navegador
-- [ ] 3.3 Separar o acesso ao banco num arquivo `database.py`, reaproveitando as funções da etapa 2
+- [x] 3.3 Separar o acesso ao banco num arquivo `database.py`, reaproveitando as funções da etapa 2
 - [ ] 3.4 Criar os modelos Pydantic de tutor e de pet (o que entra e o que sai)
 - [ ] 3.5 `POST /tutores` e `GET /tutores`
 - [ ] 3.6 `POST /pets` e `GET /pets` (com o nome do tutor)
