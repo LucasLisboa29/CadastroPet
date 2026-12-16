@@ -1,21 +1,23 @@
-# Próxima tarefa: 3.1 Criar o ambiente virtual, instalar fastapi e uvicorn e gerar o requirements.txt
+# Próxima tarefa: 3.3 Separar o acesso ao banco num arquivo database.py, reaproveitando as funções da etapa 2
 
 # Para estar pronta, precisa:
 
-# No Terminal, dentro da pasta do projeto:
-# criar um ambiente virtual chamado .venv usando o Python 3.15 (python3 -m venv .venv).
-# ativar o ambiente (source .venv/bin/activate). O nome (.venv) aparece no começo da linha.
-# conferir que o python do ambiente é o 3.15 (python --version).
-# instalar o fastapi e o uvicorn com o pip (pip install "fastapi[standard]").
-# gerar o arquivo requirements.txt com as bibliotecas instaladas (pip freeze > requirements.txt).
-
 # No projeto:
-# criar um arquivo .gitignore com a linha .venv/ (a pasta do ambiente não vai para o GitHub).
-# git status não mostra a pasta .venv, mas mostra requirements.txt e .gitignore.
+# criar um arquivo novo database.py (o banco.py e o main.py da etapa 2 ficam como estão).
+# trazer do banco.py só as funções que a API vai usar: criar as tabelas, inserir e buscar tutores, inserir e buscar pets, atualizar pet e remover pet.
+# não trazer as funções de teste (deletarPets, deletarTutor, inserirDados) nem o contarPets.
+# criar uma função conectar() que abre o pets.db, liga a checagem da FOREIGN KEY (PRAGMA foreign_keys = ON) e devolve a conexão.
+# todas as outras funções usam conectar() em vez de repetir sqlite3.connect("pets.db").
+# as funções de inserir (tutor e pet) devolvem o id do registro que acabou de ser criado (dica: cursor.lastrowid).
+# não deixar nenhuma chamada solta no arquivo (como o criarTabelas() no meio do banco.py): o database.py só define funções.
+# no api.py, importar o database e chamar a função de criar tabelas uma vez, logo depois de criar o app.
 
 # Vou testar assim:
 
-# fechar o Terminal, abrir de novo, ativar o ambiente: (.venv) aparece
-# python --version mostra 3.15
-# pip list mostra fastapi e uvicorn
-# requirements.txt existe e tem fastapi e uvicorn dentro
+# no Terminal, com o (.venv) ativo, abrir o Python interativo digitando python
+# import database
+# database.buscarTutores() e database.buscarPets(): aparecem os dados que já estão no pets.db
+# database.inserirTutor("Teste", "(34) 90000-0000"): devolve um número (o id novo)
+# sair do Python interativo com exit()
+# subir o servidor com fastapi dev api.py: sobe sem erro e o GET / continua funcionando
+# rodar o main.py: o menu da etapa 2 continua funcionando como antes
