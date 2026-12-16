@@ -1,4 +1,4 @@
-from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets, atualizarPet
+from banco import inserirTutor, buscarTutores, inserirPet, contarPets, buscarPets, atualizarPet, removerPetBanco
 
 class Tutor:
     def __init__(self, nome:str, telefone:str):
@@ -137,47 +137,55 @@ def editarPet():
     print(f"Pet editado - {nomeNovo} - {especieNova} - {idadeNova}.")
 
 def removerPet():
+
+    pets = buscarPets()
     if pets == []:
         print("Nenhum pet cadastrado.")
-        return
+        return 
+
+    idCadastrado = []
+    for p in pets:
+        idCadastrado.append(p[0])
+
     listarPet()
+
     while True:
-        try:
-            op = int(input("Qual o número do pet que você deseja remover? "))
-            if op < 0:
-                print("Digite apenas números de pet existentes\n")
-                continue
-            elif op == 0:
-                print("Digite apenas números de pet existentes\n")
-                continue
-            op -= 1
-            if (len(pets) - 1) >= op:
-                petEscolhido = pets[op]
-                break
-            else:
-                print("Digite apenas números de pet existentes")
+        try: 
+            idEscolhido = int(input("Qual o id do pet que você deseja excluir? "))
         except ValueError:
-            print("Digite apenas números de pet existentes")
+            print("Digite apenas valores válidos!")
             continue
-    print(f"{petEscolhido.nome} - Escolhido")
-    while True:
-        op = input("Você tem certeza?"
-        "\ns - Sim"
-        "\nn - Não"
-        "\n")
-        if op in ['s','n']:
+        if idEscolhido in idCadastrado:
             break
         else:
-            print("Digite apenas 's'ou 'n'.")
+            print("Digite apenas id`s existentes!!")
             continue
-    if op == 's':
-        print(f"Removendo {petEscolhido.nome}")
-        pets.remove(petEscolhido)
-        print("Lista atualizada:")
-        listarPet()
-    if op == 'n':
+            
+    for p in pets:
+        if p[0] == idEscolhido:
+            petAtual = p
+            break 
+
+    print(f"{petAtual[1]} selecionado para exclusão!!"\
+           "\nVocê tem certeza?")
+    while True:
+        confirmacao = input("Digite s/n: ")
+        if confirmacao == 's' or confirmacao == 'n':
+            break
+        else:
+            print("Digite apenas s para sim; ou n para não")
+            continue
+
+    if confirmacao == 's':
+        print(f"Removendo {petAtual[1]}...")
+        removerPetBanco(petAtual[0])
+
+    if confirmacao == 'n':
         print("Remoção cancelada!!")
+        listarPet()
         return
+
+    listarPet()
 
 def cadastrarTutor():
     nomeTutor = input("Qual o nome do tutor?: ")
@@ -195,6 +203,8 @@ def listarTutores():
         return
     for id, nome, telefone in listaTutores:
         print(f"{id}. {nome} - {telefone}")
+
+
 
 while True:
     menu()

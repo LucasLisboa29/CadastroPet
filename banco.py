@@ -66,6 +66,38 @@ def contarPets ():
     conexao.close()
     return total
 
+def buscarPets():
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute("""
+        SELECT pets.id, pets.nome, pets.especie, pets.idade, tutores.nome FROM pets
+        JOIN tutores ON pets.tutor_id = tutores.id
+    """)
+    listaPets = cursor.fetchall()
+    conexao.close()
+    return listaPets
+
+def atualizarPet(id, nome, especie, idade):
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute("""
+        UPDATE pets
+        SET nome = ?, especie = ?, idade = ?
+        WHERE id = ?
+    """, (nome, especie, idade, id))
+    conexao.commit()
+    conexao.close()
+
+def removerPetBanco(id):
+    conexao = sqlite3.connect("pets.db")
+    cursor = conexao.cursor()
+    cursor.execute("""
+        DELETE FROM pets
+        WHERE id = ?
+    """, (id,))
+    conexao.commit()
+    conexao.close()
+    
 criarTabelas()
     
 def deletarPets():
@@ -120,25 +152,3 @@ def inserirDados():
 # deletarTutor()
 # deletarPets()
 # inserirDados()
-
-def buscarPets():
-    conexao = sqlite3.connect("pets.db")
-    cursor = conexao.cursor()
-    cursor.execute("""
-        SELECT pets.id, pets.nome, pets.especie, pets.idade, tutores.nome FROM pets
-        JOIN tutores ON pets.tutor_id = tutores.id
-    """)
-    listaPets = cursor.fetchall()
-    conexao.close()
-    return listaPets
-
-def atualizarPet(id, nome, especie, idade):
-    conexao = sqlite3.connect("pets.db")
-    cursor = conexao.cursor()
-    cursor.execute("""
-        UPDATE pets
-        SET nome = ?, especie = ?, idade = ?
-        WHERE id = ?
-    """, (nome, especie, idade, id))
-    conexao.commit()
-    conexao.close()
