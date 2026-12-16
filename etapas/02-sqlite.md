@@ -21,7 +21,7 @@ Os dados saem das listas em memória e vão para um banco **SQLite**, usando **S
 - [x] 2.5 **R**ead: listar pets com o nome do tutor (`SELECT` com `JOIN`)
 - [x] 2.6 **U**pdate: editar pet no banco (`UPDATE`)
 - [x] 2.7 **D**elete: remover pet do banco (`DELETE`)
-- [ ] 2.8 Apagar as listas em memória e testar tudo fechando e abrindo o programa
+- [x] 2.8 Apagar as listas em memória e testar tudo fechando e abrindo o programa
 
 ## 🏁 Como saber que terminou
 Você cadastra tutores e pets, **fecha o programa, abre de novo e eles continuam lá**.

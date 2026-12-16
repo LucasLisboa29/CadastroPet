@@ -11,8 +11,6 @@ class Pet:
         self.especie = especie
         self.idade = idade
         self.tutor = tutor
-            
-pets = []
 
 def menu():
     print("----- Menu -----"
@@ -26,20 +24,24 @@ def menu():
           "\n7- Sair")
 
 def cadastrarPet():
+
     tutores = buscarTutores()
     if tutores == []:
         print("Cadastre um tutor primeiro.")
         return
+    
     print("Olá! Vamos cadastrar um pet!" \
     "\nPrimeiro.")
     nomePet = input("Qual o nome do pet? ")
     if nomePet == "":
         return
     print(f"Gravado! {nomePet}, que lindo!!")
+
     especiePet = input("Agora me diga a espécie: ")
     if especiePet == "":
         return
     print(f"Anotado! Um(a) {especiePet}!!")
+
     while True:
         try:
             idadePet = int(input("Qual a idade dele(a)? "))
@@ -51,18 +53,19 @@ def cadastrarPet():
         except ValueError:
             print("Apenas números!!")
             continue
+
     # Pegar os IDs que estão cadastrados no banco, [0] -> indíce dos IDs do banco, [1] -> nome, [2] -> telefone
     ids_validos = [t[0]for t in tutores]
 
     print ("Tutores cadastrados:")
     listarTutores()
+
     while True:
         try: 
             tutorId = int(input("Qual o id do tutor do pet?"))
         except ValueError:
             print("Digite apenas números")
             continue 
-
         if tutorId in ids_validos:
             break
         else:
@@ -203,8 +206,6 @@ def listarTutores():
         return
     for id, nome, telefone in listaTutores:
         print(f"{id}. {nome} - {telefone}")
-
-
 
 while True:
     menu()

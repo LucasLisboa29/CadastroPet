@@ -10,7 +10,7 @@ Marque `[x]` quando terminar uma etapa.
 ## Etapas
 
 - [x] **1. Script no terminal.** CRUD de pets em memória, usando classes (`Pet`, `Tutor`)
-- [ ] **2. Persistência.** Salvar em SQLite com SQL puro
+- [x] **2. Persistência.** Salvar em SQLite com SQL puro
 - [ ] **3. API REST.** Endpoints de CRUD com FastAPI e validação com Pydantic
 - [ ] **4. ORM + PostgreSQL.** Migrar para SQLAlchemy e Alembic
 - [ ] **5. Autenticação JWT.** Cadastro e login de tutores; cada tutor vê só os próprios pets
