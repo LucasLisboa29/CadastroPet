@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from schemas import TutorEntrada, TutorSaida
+from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida
 import database
 
 app = FastAPI()
@@ -21,3 +21,17 @@ def listar_tutores():
     for tutor in tutores_banco:
         tutores.append({"id": tutor[0], "nome": tutor[1], "telefone": tutor[2]})
     return tutores
+
+@app.get("/pets", response_model=list[PetSaida])
+def listar_pets():
+    pets_banco = database.buscarPets()
+    pets = []
+    for pet in pets_banco:
+        pets.append({"id": pet[0], "nome": pet[1], "especie": pet[2], "idade": pet[3], "tutor_nome": pet[4]})
+    return pets
+
+@app.post("/pets", response_model=PetSaida, status_code=201)
+def criar_pet(pet: PetEntrada):
+    pet_id = database.inserirPet(pet.nome, pet.especie, pet.idade, pet.tutor_id)
+    tutor = database.buscarTutorPorId(pet.tutor_id)
+    return PetSaida(id=pet_id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=tutor[1])

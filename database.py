@@ -96,3 +96,14 @@ def removerPetBanco(id):
     conexao.commit()
     conexao.close()
 
+def buscarTutorPorId(id):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("""
+        SELECT *
+        FROM tutores
+        WHERE id = ?
+    """, (id,))
+    tutor = cursor.fetchone()
+    conexao.close()
+    return tutor
