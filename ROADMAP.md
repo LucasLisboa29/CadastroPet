@@ -11,7 +11,7 @@ Marque `[x]` quando terminar uma etapa.
 
 - [x] **1. Script no terminal.** CRUD de pets em memória, usando classes (`Pet`, `Tutor`)
 - [x] **2. Persistência.** Salvar em SQLite com SQL puro
-- [ ] **3. API REST.** Endpoints de CRUD com FastAPI e validação com Pydantic
+- [x] **3. API REST.** Endpoints de CRUD com FastAPI e validação com Pydantic
 - [ ] **4. ORM + PostgreSQL.** Migrar para SQLAlchemy e Alembic
 - [ ] **5. Autenticação JWT.** Cadastro e login de tutores; cada tutor vê só os próprios pets
 - [ ] **6. API externa.** Buscar o endereço do tutor pelo CEP (ViaCEP)

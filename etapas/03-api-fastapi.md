@@ -23,8 +23,8 @@ O banco SQLite da etapa 2 continua sendo usado, com o mesmo SQL puro.
 - [x] 3.6 `POST /pets` e `GET /pets` (com o nome do tutor)
 - [x] 3.7 `GET /pets/{id}`, respondendo **404** quando o pet não existe
 - [x] 3.8 `PUT /pets/{id}`: editar um pet
-- [ ] 3.9 `DELETE /pets/{id}`: remover um pet
-- [ ] 3.10 Testar tudo pelo `/docs` e conferir os status codes de cada caso
+- [x] 3.9 `DELETE /pets/{id}`: remover um pet
+- [x] 3.10 Testar tudo pelo `/docs` e conferir os status codes de cada caso
 
 ## 🏁 Como saber que terminou
 Com o servidor rodando, você faz o CRUD completo de tutores e pets pelo `/docs`.
@@ -33,3 +33,11 @@ e tudo continua salvo no banco depois de desligar e ligar o servidor.
 
 ## 📝 Minhas anotações
 _Escreva aqui o que aprendeu e as dúvidas que surgirem._
+Status significados: 2xx deu certo
+                     4xx deu erro 
+200 - deu certo, aqui está a resposta. 
+201 - deu certo, algo novo foi criado. 
+204 - deu certo, não tem nada para devolver. 
+404 - deu erro, não encontrado. GET/pets/9999
+422 - deu erro, não passou na validação. POST/pets/-1
+

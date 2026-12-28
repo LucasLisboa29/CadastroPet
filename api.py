@@ -52,3 +52,10 @@ def editar_pet(id: int, pet: PetEdicao):
         raise HTTPException(status_code=404, detail="Pet não encontrado")
     database.atualizarPet(id, pet.nome, pet.especie, pet.idade)
     return PetSaida(id=id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet_banco[4])
+
+@app.delete("/pets/{id}", status_code=204)
+def deletar_pet(id: int):
+    pet_banco = database.buscarPetPorId(id)
+    if pet_banco is None:
+        raise HTTPException(status_code=404, detail="Pet não encontrado")
+    database.removerPetBanco(id)
