@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida
+from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida, PetEdicao
 import database
 
 app = FastAPI()
@@ -44,3 +44,11 @@ def buscar_pet_por_id(id: int):
     if pet is None:
         raise HTTPException(status_code=404, detail="Pet não encontrado")
     return PetSaida(id=pet[0], nome=pet[1], especie=pet[2], idade=pet[3], tutor_nome=pet[4])
+
+@app.put("/pets/{id}", response_model=PetSaida)
+def editar_pet(id: int, pet: PetEdicao):
+    pet_banco = database.buscarPetPorId(id)
+    if pet_banco is None:
+        raise HTTPException(status_code=404, detail="Pet não encontrado")
+    database.atualizarPet(id, pet.nome, pet.especie, pet.idade)
+    return PetSaida(id=id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet_banco[4])

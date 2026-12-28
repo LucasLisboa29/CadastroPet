@@ -20,3 +20,7 @@ class PetSaida(BaseModel):
     idade: int
     tutor_nome: str 
 
+class PetEdicao(BaseModel):
+    nome: str = Field(min_length=1)
+    especie: str = Field(min_length=1)
+    idade: int = Field(ge=0)
