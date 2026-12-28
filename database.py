@@ -107,3 +107,16 @@ def buscarTutorPorId(id):
     tutor = cursor.fetchone()
     conexao.close()
     return tutor
+
+def buscarPetPorId(id):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("""
+        SELECT pets.id, pets.nome, pets.especie, pets.idade, tutores.nome
+        FROM pets
+        JOIN tutores ON pets.tutor_id = tutores.id
+        WHERE pets.id = ?
+    """, (id,))
+    pet = cursor.fetchone()
+    conexao.close()
+    return pet 

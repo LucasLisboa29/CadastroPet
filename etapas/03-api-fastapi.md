@@ -21,7 +21,7 @@ O banco SQLite da etapa 2 continua sendo usado, com o mesmo SQL puro.
 - [x] 3.4 Criar os modelos Pydantic de tutor e de pet (o que entra e o que sai)
 - [x] 3.5 `POST /tutores` e `GET /tutores`
 - [x] 3.6 `POST /pets` e `GET /pets` (com o nome do tutor)
-- [ ] 3.7 `GET /pets/{id}`, respondendo **404** quando o pet não existe
+- [x] 3.7 `GET /pets/{id}`, respondendo **404** quando o pet não existe
 - [ ] 3.8 `PUT /pets/{id}`: editar um pet
 - [ ] 3.9 `DELETE /pets/{id}`: remover um pet
 - [ ] 3.10 Testar tudo pelo `/docs` e conferir os status codes de cada caso
