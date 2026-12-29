@@ -1,12 +1,10 @@
 from fastapi import FastAPI, HTTPException, Depends
 from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida, PetEdicao
-import database
 from sqlalchemy.orm import Session
 from conexao import get_db
 from models import Tutor, Pet
 
 app = FastAPI()
-database.criarTabelas()
 
 @app.get("/")
 def raiz():
@@ -49,16 +47,20 @@ def buscar_pet_por_id(id: int, db: Session=Depends(get_db)):
     return PetSaida(id=pet.id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet.tutor.nome)
 
 @app.put("/pets/{id}", response_model=PetSaida)
-def editar_pet(id: int, pet: PetEdicao):
-    pet_banco = database.buscarPetPorId(id)
+def editar_pet(id: int, pet: PetEdicao, db: Session=Depends(get_db)):
+    pet_banco = db.get(Pet, id)
     if pet_banco is None:
         raise HTTPException(status_code=404, detail="Pet não encontrado")
-    database.atualizarPet(id, pet.nome, pet.especie, pet.idade)
-    return PetSaida(id=id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet_banco[4])
-
+    pet_banco.nome = pet.nome
+    pet_banco.especie = pet.especie
+    pet_banco.idade = pet.idade
+    db.commit()
+    return PetSaida(id=pet_banco.id, nome=pet_banco.nome, especie=pet_banco.especie, idade=pet_banco.idade, tutor_nome=pet_banco.tutor.nome)
+    
 @app.delete("/pets/{id}", status_code=204)
-def deletar_pet(id: int):
-    pet_banco = database.buscarPetPorId(id)
+def deletar_pet(id: int, db: Session=Depends(get_db)):
+    pet_banco = db.get(Pet, id)
     if pet_banco is None:
         raise HTTPException(status_code=404, detail="Pet não encontrado")
-    database.removerPetBanco(id)
+    db.delete(pet_banco)
+    db.commit()
