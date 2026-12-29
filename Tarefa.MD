@@ -1,27 +1,25 @@
-# Próxima tarefa: 4.2 Criar os modelos Tutor e Pet em models.py, com o relacionamento entre eles
+# Próxima tarefa: 4.3 Criar a session e a função get_db, para usar nas rotas com Depends
 
 # Para estar pronta, precisa:
 
 # No conexao.py:
-# apagar a consulta de teste (o bloco do with) e o text do import. Fica só a engine.
-# (o models.py vai ser usado junto com esse arquivo, e o import roda tudo o que está nele)
+# importar o sessionmaker, que vem de sqlalchemy.orm.
+# criar o SessionLocal com o sessionmaker, ligado à engine (parâmetro bind).
+# criar a função get_db, que:
+#   1. abre uma session, chamando o SessionLocal
+#   2. entrega a session com yield (e não com return)
+#   3. fecha a session no final, mesmo se der erro no meio (try / finally)
 
 # No projeto:
-# criar o arquivo models.py.
-# criar nele a classe Base, que herda de DeclarativeBase.
-# criar a classe Tutor, ligada à tabela tutores, com: id, nome e telefone (o telefone pode ser vazio).
-# criar a classe Pet, ligada à tabela pets, com: id, nome, especie, idade e tutor_id.
-# o tutor_id é uma chave estrangeira que aponta para tutores.id.
-# criar o relacionamento dos dois lados: pet.tutor (um tutor) e tutor.pets (uma lista de pets).
-# os nomes das tabelas e das colunas precisam ser iguais aos que já existem no pets.db.
-# não mexer no api.py nem no database.py: a API continua funcionando como está.
+# não mexer no api.py, no models.py nem no database.py.
+# (o Depends entra nas rotas na próxima tarefa, a 4.4)
 
 # Vou testar assim:
 
 # rodar este comando no Terminal, com o (.venv) ativo (uma linha só):
 
-python -c "from sqlalchemy.orm import Session; from conexao import engine; from models import Pet, Tutor; s = Session(engine); print([(p.nome, p.tutor.nome) for p in s.query(Pet)]); print([(t.nome, len(t.pets)) for t in s.query(Tutor)])"
+python -c "from conexao import get_db; from models import Tutor; g = get_db(); db = next(g); print([t.nome for t in db.query(Tutor)]); g.close()"
 
-# aparece uma lista com o nome de cada pet e o nome do tutor dele
-# aparece uma lista com o nome de cada tutor e quantos pets ele tem
+# aparece uma lista com o nome dos tutores
+# a última linha do log termina com ROLLBACK: é o sinal de que a session foi fechada
 # ligar o servidor com o uvicorn e fazer GET /pets no /docs: continua voltando 200

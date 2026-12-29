@@ -18,7 +18,7 @@ As rotas da API continuam as mesmas: quem usa a API não percebe a troca.
 
 **Parte 1: SQLAlchemy, ainda com o SQLite**
 - [x] 4.1 Instalar o `sqlalchemy`, criar a *engine* em `conexao.py` e fazer uma consulta de teste no `pets.db`
-- [ ] 4.2 Criar os modelos `Tutor` e `Pet` em `models.py`, com o relacionamento entre eles
+- [x] 4.2 Criar os modelos `Tutor` e `Pet` em `models.py`, com o relacionamento entre eles
 - [ ] 4.3 Criar a *session* e a função `get_db`, para usar nas rotas com `Depends`
 - [ ] 4.4 Migrar as rotas de tutores (`POST` e `GET`) para o SQLAlchemy
 - [ ] 4.5 Migrar `POST /pets`, `GET /pets` e `GET /pets/{id}`
