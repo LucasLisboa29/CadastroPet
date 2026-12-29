@@ -3,7 +3,7 @@ from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida, PetEdicao
 import database
 from sqlalchemy.orm import Session
 from conexao import get_db
-from models import Tutor
+from models import Tutor, Pet
 
 app = FastAPI()
 database.criarTabelas()
@@ -24,27 +24,29 @@ def listar_tutores(db: Session = Depends(get_db)):
     return db.query(Tutor).all()
 
 @app.get("/pets", response_model=list[PetSaida])
-def listar_pets():
-    pets_banco = database.buscarPets()
+def listar_pets(db: Session=Depends(get_db)):
+    pets_banco = db.query(Pet).all()
     pets = []
     for pet in pets_banco:
-        pets.append({"id": pet[0], "nome": pet[1], "especie": pet[2], "idade": pet[3], "tutor_nome": pet[4]})
+        pets.append(PetSaida(id=pet.id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet.tutor.nome))
     return pets
 
 @app.post("/pets", response_model=PetSaida, status_code=201)
-def criar_pet(pet: PetEntrada):
-    tutor = database.buscarTutorPorId(pet.tutor_id)
+def criar_pet(pet: PetEntrada, db: Session=Depends(get_db)):
+    tutor = db.get(Tutor, pet.tutor_id)
     if tutor is None:
         raise HTTPException(status_code=404, detail="Tutor não encontrado")
-    pet_id = database.inserirPet(pet.nome, pet.especie, pet.idade, pet.tutor_id)
-    return PetSaida(id=pet_id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=tutor[1])
-
+    novo_pet = Pet(nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_id=pet.tutor_id)
+    db.add(novo_pet)
+    db.commit()
+    return PetSaida(id=novo_pet.id, nome=novo_pet.nome, especie=novo_pet.especie, idade=novo_pet.idade, tutor_nome=novo_pet.tutor.nome)
+    
 @app.get("/pets/{id}", response_model=PetSaida)
-def buscar_pet_por_id(id: int):
-    pet = database.buscarPetPorId(id)
+def buscar_pet_por_id(id: int, db: Session=Depends(get_db)):
+    pet = db.get(Pet, id)
     if pet is None:
         raise HTTPException(status_code=404, detail="Pet não encontrado")
-    return PetSaida(id=pet[0], nome=pet[1], especie=pet[2], idade=pet[3], tutor_nome=pet[4])
+    return PetSaida(id=pet.id, nome=pet.nome, especie=pet.especie, idade=pet.idade, tutor_nome=pet.tutor.nome)
 
 @app.put("/pets/{id}", response_model=PetSaida)
 def editar_pet(id: int, pet: PetEdicao):

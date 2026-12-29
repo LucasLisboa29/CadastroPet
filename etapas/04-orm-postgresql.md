@@ -21,7 +21,7 @@ As rotas da API continuam as mesmas: quem usa a API não percebe a troca.
 - [x] 4.2 Criar os modelos `Tutor` e `Pet` em `models.py`, com o relacionamento entre eles
 - [x] 4.3 Criar a *session* e a função `get_db`, para usar nas rotas com `Depends`
 - [x] 4.4 Migrar as rotas de tutores (`POST` e `GET`) para o SQLAlchemy
-- [ ] 4.5 Migrar `POST /pets`, `GET /pets` e `GET /pets/{id}`
+- [x] 4.5 Migrar `POST /pets`, `GET /pets` e `GET /pets/{id}`
 - [ ] 4.6 Migrar `PUT /pets/{id}` e `DELETE /pets/{id}`, e tirar o `database.py` da API
 
 **Parte 2: PostgreSQL**
