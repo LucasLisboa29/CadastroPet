@@ -1,6 +1,9 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
 from schemas import TutorEntrada, TutorSaida, PetEntrada, PetSaida, PetEdicao
 import database
+from sqlalchemy.orm import Session
+from conexao import get_db
+from models import Tutor
 
 app = FastAPI()
 database.criarTabelas()
@@ -10,17 +13,15 @@ def raiz():
     return {"mensagem" : "API de pets no ar"}
 
 @app.post("/tutores", response_model=TutorSaida, status_code=201)
-def criar_tutor(tutor: TutorEntrada):
-    tutor_id = database.inserirTutor(tutor.nome, tutor.telefone)
-    return TutorSaida(id=tutor_id, nome=tutor.nome, telefone=tutor.telefone)
+def criar_tutor(tutor: TutorEntrada, db: Session = Depends(get_db)):
+    novo_tutor = Tutor(nome=tutor.nome, telefone=tutor.telefone)
+    db.add(novo_tutor)
+    db.commit()
+    return novo_tutor
 
 @app.get("/tutores", response_model=list[TutorSaida])
-def listar_tutores():
-    tutores_banco = database.buscarTutores()
-    tutores=[]
-    for tutor in tutores_banco:
-        tutores.append({"id": tutor[0], "nome": tutor[1], "telefone": tutor[2]})
-    return tutores
+def listar_tutores(db: Session = Depends(get_db)):
+    return db.query(Tutor).all()
 
 @app.get("/pets", response_model=list[PetSaida])
 def listar_pets():
