@@ -1,39 +1,25 @@
-# Próxima tarefa: 4.11 Testar tudo pelo /docs e conferir os status codes, como na 3.10
+# Próxima tarefa: 5.1 Instalar o pwdlib e criar seguranca.py, com as funções de gerar o hash e verificar a senha
 
 # Para estar pronta, precisa:
 
-# No projeto:
-# não tem código novo: a tarefa é testar a API inteira pelo /docs, agora salvando no PostgreSQL.
-# ANTES de clicar em Execute, escrever o status que você espera. DEPOIS, escrever o que voltou.
-# olhar o status em "Server response" (o que voltou de verdade), não na lista "Responses" (só exemplos da documentação).
-# se algum resultado for diferente do esperado, descobrir o motivo antes de seguir.
-# escrever em "Minhas anotações", no etapas/04-orm-postgresql.md, com as suas palavras: o que é ORM, o que é uma migration e para que serve o .env.
+# Instalar (no Terminal, com o .venv ativo):
+# rodar: pip install "pwdlib[argon2]"   (as aspas são necessárias no Terminal do Mac)
+# atualizar o requirements.txt: pip freeze > requirements.txt
 
-# Vou testar assim:
+# No seguranca.py (arquivo novo):
+# importar PasswordHash, do pwdlib
+# criar um objeto com PasswordHash.recommended()
+# criar a função gerar_hash(senha), que recebe a senha e devolve o hash dela
+# criar a função verificar_senha(senha, senha_hash), que devolve True ou False
+# usar type hints nos parâmetros e no retorno das duas funções
+# dica: o objeto tem os métodos .hash(senha) e .verify(senha, senha_hash)
 
-# no Terminal, com o (.venv) ativo, ligar o servidor com o uvicorn
-# abrir http://127.0.0.1:8000/docs no navegador
+# No resto do projeto:
+# não mexer no api.py, no models.py nem no schemas.py: a senha entra neles nas próximas tarefas.
 
-# Tutores:
-# 1. POST /tutores com dados válidos (anotar o id)  | esperado:      | voltou:
-# 2. POST /tutores com nome vazio ("")              | esperado:      | voltou:
-# 3. GET /tutores                                   | esperado:      | voltou:
+# Vou testar assim (uma linha só, no Terminal, com o .venv ativo):
+python -c "from seguranca import gerar_hash, verificar_senha; a = gerar_hash('gato123'); b = gerar_hash('gato123'); print(a); print(b); print(verificar_senha('gato123', a)); print(verificar_senha('errada', a))"
 
-# Pets:
-# 4. POST /pets com raca (anotar o id)              | esperado:      | voltou:
-# 5. POST /pets sem raca                            | esperado:      | voltou:
-# 6. POST /pets com idade -1                        | esperado:      | voltou:
-# 7. POST /pets com tutor_id 9999                   | esperado:      | voltou:
-# 8. GET /pets                                      | esperado:      | voltou:
-# 9. GET /pets/{id} com o id anotado                | esperado:      | voltou:
-# 10. GET /pets/9999                                | esperado:      | voltou:
-# 11. PUT /pets/{id} com dados válidos e outra raca | esperado:      | voltou:
-# 12. PUT /pets/{id} com nome vazio ("")            | esperado:      | voltou:
-# 13. PUT /pets/9999 com dados válidos              | esperado:      | voltou:
-
-# Os dados continuam salvos?
-# 14. desligar o servidor (Control + C no Terminal), ligar de novo e fazer GET /pets/{id}: o pet editado continua lá?
-
-# Remover:
-# 15. DELETE /pets/{id} com o id anotado            | esperado:      | voltou:
-# 16. DELETE /pets/{id} com o mesmo id de novo      | esperado:      | voltou:
+# aparecem dois textos longos, que começam com $argon2id$
+# depois aparece True (senha certa) e False (senha errada)
+# os dois hashes são da mesma senha. Eles são iguais ou diferentes? Pense no porquê e me conte.
