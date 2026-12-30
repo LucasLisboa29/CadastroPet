@@ -37,7 +37,7 @@ def criar_pet(pet: PetEntrada, db: Session=Depends(get_db)):
     novo_pet = Pet(nome=pet.nome, especie=pet.especie, raca=pet.raca, idade=pet.idade, tutor_id=pet.tutor_id)
     db.add(novo_pet)
     db.commit()
-    return PetSaida(id=novo_pet.id, nome=novo_pet.nome, especie=novo_pet.especie, raca=pet.raca, idade=novo_pet.idade, tutor_nome=novo_pet.tutor.nome)
+    return PetSaida(id=novo_pet.id, nome=novo_pet.nome, especie=novo_pet.especie, raca=novo_pet.raca, idade=novo_pet.idade, tutor_nome=novo_pet.tutor.nome)
     
 @app.get("/pets/{id}", response_model=PetSaida)
 def buscar_pet_por_id(id: int, db: Session=Depends(get_db)):
@@ -56,7 +56,7 @@ def editar_pet(id: int, pet: PetEdicao, db: Session=Depends(get_db)):
     pet_banco.raca = pet.raca
     pet_banco.idade = pet.idade
     db.commit()
-    return PetSaida(id=pet_banco.id, nome=pet_banco.nome, especie=pet_banco.especie, raca=pet.raca, idade=pet_banco.idade, tutor_nome=pet_banco.tutor.nome)
+    return PetSaida(id=pet_banco.id, nome=pet_banco.nome, especie=pet_banco.especie, raca=pet_banco.raca, idade=pet_banco.idade, tutor_nome=pet_banco.tutor.nome)
     
 @app.delete("/pets/{id}", status_code=204)
 def deletar_pet(id: int, db: Session=Depends(get_db)):
