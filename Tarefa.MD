@@ -1,36 +1,38 @@
-# Próxima tarefa: 4.8 Colocar o endereço do banco num arquivo .env, fora do Git, e ligar a API ao PostgreSQL
+# Próxima tarefa: 4.9 Configurar o Alembic e criar as tabelas no PostgreSQL com a primeira migration
 
 # Para estar pronta, precisa:
 
 # Na instalação (com o .venv ativado):
-# instalar o driver do PostgreSQL: pip install "psycopg[binary]"
+# instalar o Alembic: pip install alembic
 # atualizar o requirements.txt com pip freeze > requirements.txt
-# o python-dotenv, que lê o .env, já está instalado.
 
-# No .gitignore (fazer ANTES de criar o .env):
-# adicionar uma linha com .env
+# Criar a estrutura do Alembic (no terminal, na raiz do projeto):
+# rodar: alembic init migrations
+# isso cria a pasta migrations/ e o arquivo alembic.ini
 
-# No .env (arquivo novo, na raiz do projeto):
-# ter uma variável DATABASE_URL com o endereço do banco, neste formato:
-# DATABASE_URL=postgresql+psycopg://usuario:senha@localhost:5432/nome_do_banco
-# trocar usuario, senha e nome_do_banco pelos que você criou na 4.7.
-# se a senha tiver símbolos como @ : / # ou %, me chame: eles atrapalham o endereço.
+# No migrations/env.py (já vem pronto, você só ajusta):
+# importar a Base do models.py e a engine do conexao.py
+# trocar target_metadata = None pelo metadata da sua Base (Base.metadata)
+# na função run_migrations_online, fazer a variável connectable receber a sua engine, no lugar do engine_from_config(...)
 
-# No .env.example (arquivo novo, este VAI para o Git):
-# ter a mesma variável, mas com valores de mentira, para mostrar o que precisa ser preenchido.
+# No alembic.ini:
+# não mudar nada. A senha não pode aparecer aqui.
 
-# No conexao.py:
-# carregar o .env com load_dotenv() (da biblioteca dotenv).
-# ler a DATABASE_URL com os.getenv.
-# criar a engine com essa variável, no lugar do "sqlite:///pets.db".
-# a senha não pode aparecer aqui.
+# Criar a primeira migration:
+# rodar: alembic revision --autogenerate -m "cria tabelas tutores e pets"
+# abrir o arquivo criado em migrations/versions/ e ler: o upgrade() deve criar as tabelas tutores e pets
+# se o upgrade() tiver só um pass, algo no env.py está errado: não siga, me chame.
+
+# Aplicar no banco:
+# rodar: alembic upgrade head
 
 # No resto do projeto:
-# não mudar o api.py nem o models.py.
-# não criar as tabelas: quem vai criar é o Alembic, na 4.9.
+# não mudar o api.py, o models.py nem o conexao.py.
 
 # Vou testar assim:
 
-# git status: o .env.example aparece, o .env não
-# GET / : responde 200
-# GET /tutores : dá erro 500, e o terminal mostra que a tabela "tutores" não existe (é o certo por enquanto: a API chegou no PostgreSQL, que ainda está vazio)
+# alembic current: mostra o código da sua migration com (head) do lado
+# no PostgreSQL: existem as tabelas tutores, pets e alembic_version (essa o Alembic cria sozinho)
+# GET /tutores : responde 200 com uma lista vazia [] (os dados antigos ficaram no pets.db, é o certo)
+# POST /tutores : cria um tutor e responde com o mesmo status code de antes
+# git status: a pasta migrations e o alembic.ini aparecem, para ir para o Git

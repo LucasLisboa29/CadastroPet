@@ -26,7 +26,7 @@ As rotas da API continuam as mesmas: quem usa a API não percebe a troca.
 
 **Parte 2: PostgreSQL**
 - [x] 4.7 Instalar o PostgreSQL no Mac e criar o banco do projeto
-- [ ] 4.8 Colocar o endereço do banco num arquivo `.env`, fora do Git, e ligar a API ao PostgreSQL
+- [x] 4.8 Colocar o endereço do banco num arquivo `.env`, fora do Git, e ligar a API ao PostgreSQL
 
 **Parte 3: Alembic**
 - [ ] 4.9 Configurar o Alembic e criar as tabelas no PostgreSQL com a primeira migration
