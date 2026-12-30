@@ -22,10 +22,10 @@ As rotas da API continuam as mesmas: quem usa a API não percebe a troca.
 - [x] 4.3 Criar a *session* e a função `get_db`, para usar nas rotas com `Depends`
 - [x] 4.4 Migrar as rotas de tutores (`POST` e `GET`) para o SQLAlchemy
 - [x] 4.5 Migrar `POST /pets`, `GET /pets` e `GET /pets/{id}`
-- [ ] 4.6 Migrar `PUT /pets/{id}` e `DELETE /pets/{id}`, e tirar o `database.py` da API
+- [x] 4.6 Migrar `PUT /pets/{id}` e `DELETE /pets/{id}`, e tirar o `database.py` da API
 
 **Parte 2: PostgreSQL**
-- [ ] 4.7 Instalar o PostgreSQL no Mac e criar o banco do projeto
+- [x] 4.7 Instalar o PostgreSQL no Mac e criar o banco do projeto
 - [ ] 4.8 Colocar o endereço do banco num arquivo `.env`, fora do Git, e ligar a API ao PostgreSQL
 
 **Parte 3: Alembic**

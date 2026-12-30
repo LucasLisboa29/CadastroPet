@@ -1,33 +1,36 @@
-# Próxima tarefa: 4.6 Migrar PUT /pets/{id} e DELETE /pets/{id}, e tirar o database.py da API
+# Próxima tarefa: 4.8 Colocar o endereço do banco num arquivo .env, fora do Git, e ligar a API ao PostgreSQL
 
 # Para estar pronta, precisa:
 
-# No PUT /pets/{id}:
-# receber a session como parâmetro, usando Depends com o get_db.
-# buscar o pet pelo id com o db.get.
-# se o pet não existir, continuar devolvendo 404 "Pet não encontrado".
-# trocar nome, especie e idade direto no objeto que veio do banco, e salvar.
-# retornar o pet editado, com o id e o tutor_nome.
+# Na instalação (com o .venv ativado):
+# instalar o driver do PostgreSQL: pip install "psycopg[binary]"
+# atualizar o requirements.txt com pip freeze > requirements.txt
+# o python-dotenv, que lê o .env, já está instalado.
 
-# No DELETE /pets/{id}:
-# receber a session do mesmo jeito.
-# buscar o pet pelo id com o db.get.
-# se o pet não existir, continuar devolvendo 404 "Pet não encontrado".
-# apagar o pet pela session, e salvar.
-# continuar devolvendo 204, sem corpo.
+# No .gitignore (fazer ANTES de criar o .env):
+# adicionar uma linha com .env
 
-# No projeto (só depois que o PUT e o DELETE funcionarem):
-# apagar do api.py o import database e o database.criarTabelas().
-# não apagar o arquivo database.py: ele só deixa de ser usado pela API.
-# não apagar o pets.db: as tabelas já estão criadas nele.
+# No .env (arquivo novo, na raiz do projeto):
+# ter uma variável DATABASE_URL com o endereço do banco, neste formato:
+# DATABASE_URL=postgresql+psycopg://usuario:senha@localhost:5432/nome_do_banco
+# trocar usuario, senha e nome_do_banco pelos que você criou na 4.7.
+# se a senha tiver símbolos como @ : / # ou %, me chame: eles atrapalham o endereço.
+
+# No .env.example (arquivo novo, este VAI para o Git):
+# ter a mesma variável, mas com valores de mentira, para mostrar o que precisa ser preenchido.
+
+# No conexao.py:
+# carregar o .env com load_dotenv() (da biblioteca dotenv).
+# ler a DATABASE_URL com os.getenv.
+# criar a engine com essa variável, no lugar do "sqlite:///pets.db".
+# a senha não pode aparecer aqui.
+
+# No resto do projeto:
+# não mudar o api.py nem o models.py.
+# não criar as tabelas: quem vai criar é o Alembic, na 4.9.
 
 # Vou testar assim:
 
-# ligar o servidor com o uvicorn e abrir o /docs: ele liga sem erro, sem o database.py
-# PUT /pets/2: volta 200 com os dados novos, e o log mostra UPDATE e COMMIT
-# GET /pets/2: volta 200 com os dados novos (prova que salvou mesmo)
-# PUT /pets/999: volta 404 "Pet não encontrado"
-# PUT /pets/2 com idade -1: continua voltando 422
-# criar um pet de teste com o POST e apagar com o DELETE: volta 204, e o log mostra DELETE e COMMIT
-# GET no id do pet apagado: volta 404
-# DELETE /pets/999: volta 404 "Pet não encontrado"
+# git status: o .env.example aparece, o .env não
+# GET / : responde 200
+# GET /tutores : dá erro 500, e o terminal mostra que a tabela "tutores" não existe (é o certo por enquanto: a API chegou no PostgreSQL, que ainda está vazio)
