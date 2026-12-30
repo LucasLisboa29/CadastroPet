@@ -30,7 +30,7 @@ As rotas da API continuam as mesmas: quem usa a API não percebe a troca.
 
 **Parte 3: Alembic**
 - [x] 4.9 Configurar o Alembic e criar as tabelas no PostgreSQL com a primeira migration
-- [ ] 4.10 Adicionar uma coluna nova em `pets` com uma segunda migration
+- [x] 4.10 Adicionar uma coluna nova em `pets` com uma segunda migration
 - [ ] 4.11 Testar tudo pelo `/docs` e conferir os status codes, como na 3.10
 
 ## 🏁 Como saber que terminou

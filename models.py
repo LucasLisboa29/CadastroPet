@@ -19,7 +19,7 @@ class Pet(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     nome: Mapped[str]
     especie: Mapped[str]
+    raca: Mapped[str | None]
     idade: Mapped[int]
     tutor_id: Mapped[int] = mapped_column(ForeignKey("tutores.id"))
     tutor: Mapped["Tutor"] = relationship(back_populates="pets")
-
