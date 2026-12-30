@@ -39,4 +39,6 @@ A API não tem mais SQL escrito à mão, a senha do banco não aparece no GitHub
 e a estrutura das tabelas é criada pelas migrations.
 
 ## 📝 Minhas anotações
-_Escreva aqui o que aprendeu e as dúvidas que surgirem._
+o ORM conversa com o banco, liga uma classe a uma tabela, cada objeto vira uma linha. É possível mexer no banco apenas por python
+A migration controla a estrutura do banco e funciona como um histórico de versões: upgrade avança e downgrade volta. Adicionar uma coluna não apaga os dados já cadastrados, mas remover uma coluna apaga os dados que estavam nela.
+o .env guarda as informações para se conectar ao banco, onde apenas de forma local é capaz de acessar esse arquivo 
